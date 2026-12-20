@@ -140,4 +140,4 @@ Contoh isi permintaan `POST /api/prediksi` (daya dalam watt, waktu format ISO):
 
 ## Dokumen proyek
 
-Proposal, laporan, catatan uji pengguna, logbook, dan presentasi dikerjakan terpisah (lihat `docs/README.md`). Catatan desain teknis ada di `docs/catatan_desain.md`. Pernyataan penggunaan AI ada di `docs/penggunaan_ai.md` dan perlu dilengkapi kelompok.
+Proposal, laporan, catatan uji pengguna, logbook, dan presentasi dikerjakan terpisah (lihat `docs/README.md`). Catatan desain teknis ada di `docs/catatan_desain.md`. Pernyataan penggunaan AI ada di `docs/penggunaan_ai.md’
