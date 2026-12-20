@@ -1,0 +1,94 @@
+{
+  "model_terpilih": "Random Forest",
+  "alasan_pemilihan": "MAE validasi terendah di antara model ML; data uji tidak dipakai memilih.",
+  "parameter_terbaik": {
+    "Ridge Regression": {
+      "model__alpha": 1000
+    },
+    "Random Forest": {
+      "max_features": 1.0,
+      "min_samples_leaf": 60
+    }
+  },
+  "pembagian": {
+    "train": [
+      "2016-01-12 16:50:00",
+      "2016-04-16 21:40:00",
+      13710
+    ],
+    "val": [
+      "2016-04-16 22:50:00",
+      "2016-05-07 08:10:00",
+      2937
+    ],
+    "uji": [
+      "2016-05-07 09:20:00",
+      "2016-05-27 17:00:00",
+      2927
+    ],
+    "gap_langkah": 6
+  },
+  "metrik": [
+    {
+      "model": "Baseline rata-rata",
+      "jenis": "baseline",
+      "val_MAE": 298.0022,
+      "val_RMSE": 421.3431,
+      "val_R2": -0.0092,
+      "uji_MAE": 297.0082,
+      "uji_RMSE": 431.8519,
+      "uji_R2": -0.001
+    },
+    {
+      "model": "Baseline persistensi",
+      "jenis": "baseline",
+      "val_MAE": 221.1304,
+      "val_RMSE": 412.5062,
+      "val_R2": 0.0327,
+      "uji_MAE": 194.988,
+      "uji_RMSE": 377.1142,
+      "uji_R2": 0.2367
+    },
+    {
+      "model": "Ridge Regression",
+      "jenis": "ML",
+      "val_MAE": 197.1901,
+      "val_RMSE": 330.9032,
+      "val_R2": 0.3776,
+      "uji_MAE": 177.2954,
+      "uji_RMSE": 314.2208,
+      "uji_R2": 0.47
+    },
+    {
+      "model": "Random Forest",
+      "jenis": "ML",
+      "val_MAE": 188.9095,
+      "val_RMSE": 321.2341,
+      "val_R2": 0.4134,
+      "uji_MAE": 179.5343,
+      "uji_RMSE": 308.044,
+      "uji_R2": 0.4907
+    }
+  ],
+  "rentang_prediksi": {
+    "level": 0.8,
+    "cakupan_uji": 0.8732
+  },
+  "target": "Energi alat listrik (Wh) pada 1 jam ke depan = jumlah Appliances t+10..t+60 menit",
+  "fitur": [
+    "app_now",
+    "app_mean_1h",
+    "app_mean_3h",
+    "app_mean_24h",
+    "lights_mean_1h",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "T_out",
+    "RH_out",
+    "T_in",
+    "RH_in"
+  ],
+  "seed": 42,
+  "waktu_latih_detik": 370.3
+}

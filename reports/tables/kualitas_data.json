@@ -1,0 +1,18 @@
+{
+  "jumlah_baris": 19735,
+  "jumlah_kolom": 28,
+  "rentang_waktu": [
+    "2016-01-11 17:00:00",
+    "2016-05-27 18:00:00"
+  ],
+  "jumlah_hari": 137.0,
+  "nilai_hilang_total": 0,
+  "baris_duplikat": 0,
+  "interval_unik": [
+    "0 days 00:10:00"
+  ],
+  "appliances_batas_atas_iqr": 175.0,
+  "appliances_pencilan_iqr": 2138,
+  "appliances_pencilan_persen": 10.83,
+  "catatan": "Pencilan dipertahankan karena merupakan lonjakan pemakaian yang nyata."
+}

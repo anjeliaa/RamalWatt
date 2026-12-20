@@ -1,0 +1,3 @@
+alternatif,akurasi,F1_makro,salah_ekstrem(rendah<->tinggi),keluaran
+A: regresi lalu ambang,0.752,0.595,0.003,memberi angka Wh + rentang + status
+B: klasifikasi langsung,0.791,0.594,0.0,hanya memberi kelas

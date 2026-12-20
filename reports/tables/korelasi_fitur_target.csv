@@ -1,0 +1,13 @@
+,spearman_dengan_target
+app_now,0.7495
+app_mean_1h,0.7476
+app_mean_3h,0.6667
+hour_sin,-0.4149
+hour_cos,-0.365
+lights_mean_1h,0.301
+T_in,0.2794
+RH_out,-0.2619
+T_out,0.2208
+app_mean_24h,0.1971
+RH_in,-0.1138
+is_weekend,0.0545
