@@ -150,11 +150,12 @@
                   <span class="meter-unit">Wh</span>
                 </div>
                 <p class="kpi-note" id="setara"></p>
+                <p class="kpi-note unit-clarify" style="opacity:.82;font-size:.78rem;margin-top:4px;">Satuan: <b>Wh (watt-jam)</b>, bukan kWh (1.000 Wh = 1 kWh).</p>
                 <p class="delta" id="delta"></p>
               </article>
 
               <article class="card kpi">
-                <p class="kpi-label dark-text">Rentang 80%</p>
+                <p class="kpi-label dark-text">Rentang perkiraan (80%)</p>
                 <p class="kpi-num" id="rentang-angka"></p>
                 <div class="rng" aria-hidden="true">
                   <div class="rng-track">
@@ -203,7 +204,7 @@
 
             <section class="drivers-wrap">
               <h3>Apa yang memengaruhi perkiraan ini</h3>
-              <p class="muted">Dibandingkan kondisi rata-rata pada data latih. Oranye menaikkan perkiraan, hijau menurunkannya.</p>
+              <p class="muted"><b>Catatan:</b> Ini adalah selisih pengaruh tiap faktor terhadap rata-rata data latih, <b>bukan hasil perkiraan akhir</b>. Tanda (+) oranye menaikkan perkiraan, tanda (−) hijau menurunkannya.</p>
               <ul class="factors" id="drivers"></ul>
             </section>
 

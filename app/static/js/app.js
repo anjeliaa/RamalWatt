@@ -172,7 +172,7 @@ $("form").addEventListener("submit", (ev) => {
 function render(d) {
   $("kosong").hidden = true; $("isi").hidden = false;
   setMeter(d.prediksi_wh);
-  $("setara").textContent = `Setara rata-rata ${fmt(d.prediksi_wh)} W selama satu jam.`;
+  $("setara").textContent = `Setara ${fmt(d.prediksi_wh / 1000, 2)} kWh (rata-rata ${fmt(d.prediksi_wh)} W selama 1 jam).`;
 
   // selisih terhadap biasanya
   const diff = d.tipikal_wh > 0 ? ((d.prediksi_wh - d.tipikal_wh) / d.tipikal_wh) * 100 : 0;
@@ -185,8 +185,8 @@ function render(d) {
   // rentang
   const [lo, hi] = d.rentang_wh;
   $("rentang-angka").innerHTML = `${fmt(lo)} – ${fmt(hi)} <small>Wh</small>`;
-  $("rentang-teks").textContent = `Kemungkinan besar nilai sebenarnya jatuh di rentang ini (rentang ${Math.round(d.level_rentang * 100)}%).` +
-    (currentActual !== null ? ` Kenyataan di data uji: ${fmt(currentActual)} Wh.` : "");
+  $("rentang-teks").textContent = `Artinya: batas bawah ${fmt(lo)} Wh hingga batas atas ${fmt(hi)} Wh. Sekitar ${Math.round(d.level_rentang * 100)}% kemungkinan pemakaian nyata berada di antara kedua angka ini.` +
+  (currentActual !== null ? ` Kenyataan di data uji: ${fmt(currentActual)} Wh.` : "");
   const axisMax = Math.max(hi, d.tipikal_wh, currentActual || 0, d.prediksi_wh) * 1.1;
   const pos = (v) => `${Math.min(100, (v / axisMax) * 100)}%`;
   $("band").style.left = pos(lo); $("band").style.width = `${((hi - lo) / axisMax) * 100}%`;
