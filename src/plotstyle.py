@@ -2,7 +2,7 @@
 import sys
 
 import matplotlib
-if "ipykernel" not in sys.modules:   # skrip/CLI: tanpa jendela; notebook: biarkan backend inline
+if "ipykernel" not in sys.modules:   
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
