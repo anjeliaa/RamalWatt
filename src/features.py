@@ -31,10 +31,10 @@ def build_dataset(df: pd.DataFrame) -> pd.DataFrame:
     s, c, wk = time_features(hour, df.index.dayofweek)
     f["hour_sin"], f["hour_cos"], f["is_weekend"] = s, c, wk
     f["T_out"], f["RH_out"] = df["T_out"], df["RH_out"]
-    f["T_in"], f["RH_in"] = df["T2"], df["RH_2"]  # T2/RH_2 = ruang tamu
+    f["T_in"], f["RH_in"] = df["T2"], df["RH_2"]  
     # target: jumlah konsumsi t+1 ... t+6
     f["target"] = app.shift(-HORIZON).rolling(HORIZON).sum()
-    f["hour"] = df.index.hour  # untuk analisis & status per jam (bukan fitur model)
+    f["hour"] = df.index.hour 
     return f.dropna()
 
 
