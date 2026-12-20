@@ -48,4 +48,4 @@ GROUP_LABELS = {
 }
 
 # Nama kolom mentah pada dataset -> peran
-RAW_DROP = ["rv1", "rv2"]  # variabel acak bawaan dataset (pembanding), bukan sinyal
+RAW_DROP = ["rv1", "rv2"]  
