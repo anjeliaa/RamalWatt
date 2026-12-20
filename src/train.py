@@ -26,8 +26,7 @@ from .data import load_clean, load_raw, save_quality_report
 from .features import build_dataset, chronological_split
 from .metrics import MeanBaseline, PersistenceBaseline, regression_metrics
 
-N_BINS = 3  # jumlah kelompok prediksi untuk kalibrasi rentang
-
+N_BINS = 3  
 
 def make_ridge():
     return Pipeline([("scaler", StandardScaler()), ("model", Ridge())])
