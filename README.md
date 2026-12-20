@@ -1,8 +1,8 @@
-# RamalWatt: perkiraan listrik rumah 1 jam ke depan
+﻿# RamalWatt: perkiraan listrik rumah 1 jam ke depan
 
 Proyek akhir Machine Learning. Tema **Energi**: memperkirakan pemakaian listrik alat rumah tangga untuk 1 jam ke depan, lalu menyajikannya sebagai kartu keputusan yang bisa dipahami pengguna awam.
 
-![Antarmuka RamalWatt](docs/img/antarmuka.png)
+![Antarmuka RamalWatt](docs/img/antarmuka-terbaru.png)
 
 ## Ringkasan
 
@@ -20,16 +20,16 @@ Proyek akhir Machine Learning. Tema **Energi**: memperkirakan pemakaian listrik 
 
 Metrik pada data uji (bagian paling akhir secara waktu, tidak dipakai untuk memilih model). Satuan MAE dan RMSE: Wh per jam.
 
-| Model | MAE | RMSE | R² |
+| Model | MAE | RMSE | RÂ² |
 |---|---:|---:|---:|
 | Baseline rata-rata | 297,0 | 431,9 | -0,001 |
 | Baseline persistensi | 195,0 | 377,1 | 0,237 |
 | Ridge Regression | **177,3** | 314,2 | 0,470 |
 | **Random Forest (dipilih)** | 179,5 | **308,0** | **0,491** |
 
-- Random Forest dipilih berdasarkan MAE **validasi** terendah (188,9 vs 197,2 untuk Ridge). Pada data uji selisih MAE keduanya kecil (Ridge sedikit lebih rendah), sehingga keduanya setara untuk MAE; Random Forest unggul pada RMSE dan R².
+- Random Forest dipilih berdasarkan MAE **validasi** terendah (188,9 vs 197,2 untuk Ridge). Pada data uji selisih MAE keduanya kecil (Ridge sedikit lebih rendah), sehingga keduanya setara untuk MAE; Random Forest unggul pada RMSE dan RÂ².
 - Rentang prediksi 80% mencakup 87,3% kasus uji (lebih lebar dari nominal karena galat validasi lebih besar daripada rata-rata).
-- **Keterbatasan yang jujur:** R² di bawah 0,5. Model meremehkan lonjakan besar (bias sekitar -237 Wh pada kelompok beban tertinggi) dan lonjakan mendadak tidak dapat diperkirakan dari riwayat. Antarmuka menampilkan rentang ketidakpastian dan peringatan agar pengguna tidak terlalu percaya pada angka tunggal.
+- **Keterbatasan yang jujur:** RÂ² di bawah 0,5. Model meremehkan lonjakan besar (bias sekitar -237 Wh pada kelompok beban tertinggi) dan lonjakan mendadak tidak dapat diperkirakan dari riwayat. Antarmuka menampilkan rentang ketidakpastian dan peringatan agar pengguna tidak terlalu percaya pada angka tunggal.
 
 Ringkasan lengkap ada di notebook dan `reports/`.
 
@@ -61,49 +61,49 @@ Bila `data/raw/energydata_complete.csv` hilang: `python scripts/download_data.py
 
 ```
 .
-├── README.md
-├── LICENSE
-├── requirements.txt            # dependensi aplikasi
-├── requirements-dev.txt        # + pytest dan alat notebook
-├── requirements-lock.txt       # versi persis saat model dilatih
-├── app/                        # prototipe (Flask + HTML biasa)
-│   ├── server.py               # endpoint: /, /api/info, /api/contoh, /api/prediksi
-│   └── static/
-│       ├── index.html
-│       ├── css/style.css
-│       ├── js/app.js
-│       └── data/contoh_uji.json    # 9 skenario nyata dari data uji
-├── data/
-│   ├── README.md               # sumber, lisensi, deskripsi variabel
-│   ├── raw/                    # dataset asli, tidak diubah
-│   └── processed/              # fitur_target.csv (hasil rekayasa fitur)
-├── src/                        # kode inti
-│   ├── config.py               # path, konstanta, daftar fitur
-│   ├── data.py                 # muat dan bersihkan, laporan kualitas
-│   ├── features.py             # fitur, target, pembagian kronologis
-│   ├── metrics.py              # metrik dan model baseline
-│   ├── train.py                # tuning, seleksi, kalibrasi rentang, simpan model
-│   ├── explain.py              # penjelasan prediksi per kelompok fitur
-│   ├── predictor.py            # validasi input -> prediksi -> status -> saran
-│   ├── eda.py                  # grafik eksplorasi
-│   ├── error_analysis.py       # analisis kesalahan dan kepentingan fitur
-│   ├── design_comparison.py    # perbandingan dua alternatif desain
-│   ├── make_examples.py        # skenario uji untuk antarmuka
-│   ├── plotstyle.py
-│   └── pipeline.py             # menjalankan semuanya berurutan
-├── notebooks/
-│   ├── 01_eda_dan_preprocessing.ipynb
-│   ├── 02_baseline_model_evaluasi.ipynb
-│   └── 03_analisis_error_dan_kontribusi.ipynb
-├── models/
-│   ├── model_beban_listrik.joblib  # model + kalibrasi + referensi penjelasan
-│   └── metadata.json               # metrik, parameter, tanggal pembagian data
-├── reports/
-│   ├── figures/                # 6 grafik EDA + 5 grafik analisis galat
-│   └── tables/                 # metrik, tuning, galat, kepentingan fitur, dst.
-├── tests/                      # pytest
-├── scripts/download_data.py
-└── docs/                       # tempat proposal, laporan, uji pengguna, presentasi
+â”œâ”€â”€ README.md
+â”œâ”€â”€ LICENSE
+â”œâ”€â”€ requirements.txt            # dependensi aplikasi
+â”œâ”€â”€ requirements-dev.txt        # + pytest dan alat notebook
+â”œâ”€â”€ requirements-lock.txt       # versi persis saat model dilatih
+â”œâ”€â”€ app/                        # prototipe (Flask + HTML biasa)
+â”‚   â”œâ”€â”€ server.py               # endpoint: /, /api/info, /api/contoh, /api/prediksi
+â”‚   â””â”€â”€ static/
+â”‚       â”œâ”€â”€ index.html
+â”‚       â”œâ”€â”€ css/style.css
+â”‚       â”œâ”€â”€ js/app.js
+â”‚       â””â”€â”€ data/contoh_uji.json    # 9 skenario nyata dari data uji
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ README.md               # sumber, lisensi, deskripsi variabel
+â”‚   â”œâ”€â”€ raw/                    # dataset asli, tidak diubah
+â”‚   â””â”€â”€ processed/              # fitur_target.csv (hasil rekayasa fitur)
+â”œâ”€â”€ src/                        # kode inti
+â”‚   â”œâ”€â”€ config.py               # path, konstanta, daftar fitur
+â”‚   â”œâ”€â”€ data.py                 # muat dan bersihkan, laporan kualitas
+â”‚   â”œâ”€â”€ features.py             # fitur, target, pembagian kronologis
+â”‚   â”œâ”€â”€ metrics.py              # metrik dan model baseline
+â”‚   â”œâ”€â”€ train.py                # tuning, seleksi, kalibrasi rentang, simpan model
+â”‚   â”œâ”€â”€ explain.py              # penjelasan prediksi per kelompok fitur
+â”‚   â”œâ”€â”€ predictor.py            # validasi input -> prediksi -> status -> saran
+â”‚   â”œâ”€â”€ eda.py                  # grafik eksplorasi
+â”‚   â”œâ”€â”€ error_analysis.py       # analisis kesalahan dan kepentingan fitur
+â”‚   â”œâ”€â”€ design_comparison.py    # perbandingan dua alternatif desain
+â”‚   â”œâ”€â”€ make_examples.py        # skenario uji untuk antarmuka
+â”‚   â”œâ”€â”€ plotstyle.py
+â”‚   â””â”€â”€ pipeline.py             # menjalankan semuanya berurutan
+â”œâ”€â”€ notebooks/
+â”‚   â”œâ”€â”€ 01_eda_dan_preprocessing.ipynb
+â”‚   â”œâ”€â”€ 02_baseline_model_evaluasi.ipynb
+â”‚   â””â”€â”€ 03_analisis_error_dan_kontribusi.ipynb
+â”œâ”€â”€ models/
+â”‚   â”œâ”€â”€ model_beban_listrik.joblib  # model + kalibrasi + referensi penjelasan
+â”‚   â””â”€â”€ metadata.json               # metrik, parameter, tanggal pembagian data
+â”œâ”€â”€ reports/
+â”‚   â”œâ”€â”€ figures/                # 6 grafik EDA + 5 grafik analisis galat
+â”‚   â””â”€â”€ tables/                 # metrik, tuning, galat, kepentingan fitur, dst.
+â”œâ”€â”€ tests/                      # pytest
+â”œâ”€â”€ scripts/download_data.py
+â””â”€â”€ docs/                       # tempat proposal, laporan, uji pengguna, presentasi
 ```
 
 ## Cara kerja singkat
@@ -140,4 +140,5 @@ Contoh isi permintaan `POST /api/prediksi` (daya dalam watt, waktu format ISO):
 
 ## Dokumen proyek
 
-Proposal, laporan, catatan uji pengguna, logbook, dan presentasi dikerjakan terpisah (lihat `docs/README.md`). Catatan desain teknis ada di `docs/catatan_desain.md`. Pernyataan penggunaan AI ada di `docs/penggunaan_ai.md’
+Proposal, laporan, catatan uji pengguna, logbook, dan presentasi dikerjakan terpisah (lihat `docs/README.md`). Catatan desain teknis ada di `docs/catatan_desain.md`. Pernyataan penggunaan AI ada di `docs/penggunaan_ai.mdâ€™
+
