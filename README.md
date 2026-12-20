@@ -1,6 +1,6 @@
 # RamalWatt: perkiraan listrik rumah 1 jam ke depan
 
-Proyek akhir Machine Learning (Informatika, Universitas Bengkulu). Tema **Energi**: memperkirakan pemakaian listrik alat rumah tangga untuk 1 jam ke depan, lalu menyajikannya sebagai kartu keputusan yang bisa dipahami pengguna awam.
+Proyek akhir Machine Learning. Tema **Energi**: memperkirakan pemakaian listrik alat rumah tangga untuk 1 jam ke depan, lalu menyajikannya sebagai kartu keputusan yang bisa dipahami pengguna awam.
 
 ![Antarmuka RamalWatt](docs/img/antarmuka.png)
 
